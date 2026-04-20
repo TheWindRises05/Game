@@ -13,6 +13,11 @@ public class MagicUI : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
         Instance = this;
     }
 
@@ -67,7 +72,7 @@ public class MagicUI : MonoBehaviour
     private void OnExtraButtonClick(Button btn)
     {
         if (btn != null)
-            Destroy(btn.gameObject);
+            btn.gameObject.SetActive(false);
     }
 
     public void ShowBg1()

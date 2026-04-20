@@ -10,6 +10,7 @@ public class InventoryUI : MonoBehaviour
 
     private RectTransform inventoryRect;
     private float targetX;
+    private float initialX;
     private bool isExpanded = false;
 
     private void Start()
@@ -19,7 +20,8 @@ public class InventoryUI : MonoBehaviour
         if (toggleButton != null)
             toggleButton.onClick.AddListener(ToggleInventory);
 
-        targetX = inventoryRect.anchoredPosition.x;
+        initialX = inventoryRect.anchoredPosition.x;
+        targetX = initialX;
     }
 
     private void Update()
@@ -32,6 +34,6 @@ public class InventoryUI : MonoBehaviour
     public void ToggleInventory()
     {
         isExpanded = !isExpanded;
-        targetX = isExpanded ? inventoryRect.anchoredPosition.x - slideDistance : inventoryRect.anchoredPosition.x + slideDistance;
+        targetX = isExpanded ? initialX - slideDistance : initialX;
     }
 }
